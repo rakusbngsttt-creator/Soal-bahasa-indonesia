@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT Bahasa Indonesia — Ujian Online</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --teal-900:#0D3B38;--teal-800:#145450;--teal-700:#1A6B65;--teal-600:#1E7E77;
+    --teal-500:#22918A;--teal-400:#4AADA6;--teal-100:#CCEFED;--teal-50:#E8F7F6;
+    --white:#FFFFFF;--gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;
+    --gray-400:#94A3B8;--gray-600:#475569;--gray-800:#1E293B;
+    --green:#16A34A;--green-bg:#DCFCE7;--red:#DC2626;--red-bg:#FEE2E2;
+    --yellow:#D97706;--r-sm:8px;--r-md:14px;--r-lg:20px;
+    --sh-sm:0 1px 4px rgba(13,59,56,.07);--sh-md:0 4px 16px rgba(13,59,56,.12);--sh-lg:0 12px 40px rgba(13,59,56,.18)
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,var(--teal-900) 0%,#1a5450 40%,#1a4a42 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .screen{display:none;width:100%;max-width:880px}
+  .screen.active{display:block;animation:fadeUp .4s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .card{background:var(--white);border-radius:var(--r-lg);box-shadow:var(--sh-lg);overflow:hidden}
+  .card-header{background:linear-gradient(135deg,var(--teal-900) 0%,var(--teal-800) 100%);padding:32px 36px 28px;color:var(--white);position:relative;overflow:hidden}
+  .card-header::after{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.05)}
+  .card-header::before{content:'';position:absolute;right:60px;bottom:-60px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.04)}
+  .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:var(--white);font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;padding:4px 12px;border-radius:99px;margin-bottom:12px}
+  .header-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(20px,4vw,28px);font-weight:800;line-height:1.2;position:relative;z-index:1}
+  .header-sub{margin-top:6px;font-size:14px;color:rgba(255,255,255,.7);position:relative;z-index:1}
+  .card-body{padding:32px 36px}
+  .login-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:28px}
+  .info-box{background:var(--teal-50);border:1px solid var(--teal-100);border-radius:var(--r-md);padding:16px;text-align:center}
+  .info-box .ib-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;color:var(--teal-600)}
+  .info-box .ib-lbl{font-size:12px;color:var(--gray-600);margin-top:2px}
+  .form-group{margin-bottom:20px}
+  .form-group label{display:block;font-size:13px;font-weight:600;color:var(--gray-800);margin-bottom:8px}
+  .form-group input{width:100%;padding:13px 16px;border:1.5px solid var(--gray-200);border-radius:var(--r-sm);font-family:'Inter',sans-serif;font-size:15px;color:var(--gray-800);transition:border-color .2s,box-shadow .2s;outline:none}
+  .form-group input:focus{border-color:var(--teal-500);box-shadow:0 0 0 3px rgba(34,145,138,.15)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border:none;border-radius:var(--r-sm);font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+  .btn-primary{background:linear-gradient(135deg,var(--teal-600),var(--teal-900));color:var(--white);box-shadow:0 4px 12px rgba(30,126,119,.35)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(30,126,119,.45)}
+  .btn-secondary{background:var(--gray-100);color:var(--gray-600);border:1.5px solid var(--gray-200)}
+  .btn-secondary:hover{background:var(--gray-200)}
+  .btn-danger{background:linear-gradient(135deg,#DC2626,#B91C1C);color:var(--white);box-shadow:0 4px 12px rgba(220,38,38,.3)}
+  .btn-danger:hover{transform:translateY(-1px)}
+  .btn-full{width:100%}
+  .btn-lg{padding:15px 28px;font-size:15px}
+  .exam-topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--gray-50);border-bottom:1px solid var(--gray-200);flex-wrap:wrap;gap:10px}
+  .participant-info{display:flex;align-items:center;gap:10px}
+  .avatar{width:36px;height:36px;background:linear-gradient(135deg,var(--teal-600),var(--teal-900));border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;font-size:14px}
+  .participant-name{font-size:14px;font-weight:600;color:var(--gray-800)}
+  .participant-sub{font-size:11px;color:var(--gray-400)}
+  .timer-box{display:flex;align-items:center;gap:8px;background:var(--teal-900);color:var(--white);padding:8px 16px;border-radius:var(--r-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;letter-spacing:1px}
+  .timer-box.warning{background:var(--yellow)}
+  .timer-box.danger{background:var(--red);animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+  .exam-layout{display:grid;grid-template-columns:220px 1fr;gap:0;min-height:500px}
+  .nav-panel{background:var(--gray-50);border-right:1px solid var(--gray-200);padding:20px 16px;overflow-y:auto;max-height:620px}
+  .nav-panel-title{font-size:11px;font-weight:700;color:var(--gray-400);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+  .nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .nav-btn{width:100%;aspect-ratio:1;border:1.5px solid var(--gray-200);border-radius:6px;background:var(--white);font-size:11px;font-weight:600;color:var(--gray-600);cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center}
+  .nav-btn:hover{border-color:var(--teal-400);color:var(--teal-600)}
+  .nav-btn.answered{background:var(--teal-600);border-color:var(--teal-600);color:var(--white)}
+  .nav-btn.current{border-color:var(--teal-500);box-shadow:0 0 0 2px rgba(34,145,138,.25);color:var(--teal-600);font-weight:700}
+  .nav-btn.current.answered{background:var(--teal-800);border-color:var(--teal-800);color:var(--white)}
+  .nav-legend{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--gray-600)}
+  .legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+  .question-area{padding:28px 32px;display:flex;flex-direction:column}
+  .q-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .q-counter{font-size:12px;font-weight:600;color:var(--teal-600);background:var(--teal-50);padding:4px 12px;border-radius:99px}
+  .q-progress{flex:1;margin:0 16px;height:6px;background:var(--gray-200);border-radius:99px;overflow:hidden}
+  .q-progress-fill{height:100%;background:linear-gradient(90deg,var(--teal-500),var(--teal-600));border-radius:99px;transition:width .4s ease}
+  .q-answered-count{font-size:12px;color:var(--gray-400)}
+  .q-text{font-size:15px;line-height:1.75;color:var(--gray-800);font-weight:500;margin-bottom:24px;flex:1}
+  .q-number{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;color:var(--teal-600)}
+  .options{display:flex;flex-direction:column;gap:10px}
+  .option-label{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;border:1.5px solid var(--gray-200);border-radius:var(--r-sm);cursor:pointer;transition:all .18s;background:var(--white)}
+  .option-label:hover{border-color:var(--teal-400);background:var(--teal-50)}
+  .option-label input[type=radio]{display:none}
+  .option-label.selected{border-color:var(--teal-600);background:var(--teal-50);box-shadow:0 0 0 3px rgba(30,126,119,.1)}
+  .option-key{width:28px;height:28px;flex-shrink:0;border:2px solid var(--gray-300);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gray-500);transition:all .18s;margin-top:1px}
+  .option-label.selected .option-key{background:var(--teal-600);border-color:var(--teal-600);color:var(--white)}
+  .option-text{font-size:14px;line-height:1.6;color:var(--gray-700)}
+  .q-actions{display:flex;align-items:center;justify-content:space-between;margin-top:28px;gap:12px}
+  .result-header{text-align:center;padding:40px 36px 28px}
+  .score-circle{width:130px;height:130px;border-radius:50%;background:conic-gradient(var(--teal-600) calc(var(--pct) * 1%),var(--gray-200) 0);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;position:relative}
+  .score-circle::before{content:'';position:absolute;inset:10px;background:var(--white);border-radius:50%}
+  .score-val{position:relative;z-index:1;font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;color:var(--teal-900)}
+  .result-name{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:var(--gray-800)}
+  .result-sub{font-size:13px;color:var(--gray-400);margin-top:4px}
+  .result-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:24px 0}
+  .result-card{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--r-md);padding:20px 16px;text-align:center}
+  .result-card.green{background:var(--green-bg);border-color:#86EFAC}
+  .result-card.red{background:var(--red-bg);border-color:#FCA5A5}
+  .result-card.teal{background:var(--teal-50);border-color:var(--teal-100)}
+  .result-card .rv{font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800}
+  .result-card.green .rv{color:var(--green)}
+  .result-card.red .rv{color:var(--red)}
+  .result-card.teal .rv{color:var(--teal-600)}
+  .result-card .rl{font-size:12px;color:var(--gray-600);margin-top:4px}
+  .result-status{padding:14px 20px;border-radius:var(--r-md);text-align:center;font-weight:600;font-size:15px;margin-bottom:20px}
+  .result-status.lulus{background:var(--green-bg);color:var(--green)}
+  .result-status.gagal{background:var(--red-bg);color:var(--red)}
+  .answer-review{margin-top:24px}
+  .review-title{font-size:13px;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px}
+  .review-item{padding:14px 16px;border-radius:var(--r-sm);border:1px solid var(--gray-200);margin-bottom:8px;display:flex;gap:12px;align-items:flex-start}
+  .review-item.correct{border-color:#86EFAC;background:var(--green-bg)}
+  .review-item.wrong{border-color:#FCA5A5;background:var(--red-bg)}
+  .review-item.skipped{border-color:var(--gray-200);background:var(--gray-50)}
+  .ri-num{font-weight:700;font-size:13px;flex-shrink:0}
+  .review-item.correct .ri-num{color:var(--green)}
+  .review-item.wrong .ri-num{color:var(--red)}
+  .review-item.skipped .ri-num{color:var(--gray-400)}
+  .ri-q{font-size:13px;color:var(--gray-700);line-height:1.5}
+  .ri-ans{font-size:12px;margin-top:4px;color:var(--gray-500)}
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:center;justify-content:center;padding:20px}
+  .modal-overlay.open{display:flex;animation:fadeIn .2s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal{background:var(--white);border-radius:var(--r-lg);padding:36px;max-width:420px;width:100%;box-shadow:var(--sh-lg);animation:scaleIn .25s ease}
+  @keyframes scaleIn{from{transform:scale(.9)}to{transform:scale(1)}}
+  .modal-icon{font-size:48px;text-align:center;margin-bottom:16px}
+  .modal-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:var(--gray-800);text-align:center;margin-bottom:8px}
+  .modal-body{font-size:14px;color:var(--gray-600);text-align:center;margin-bottom:24px;line-height:1.6}
+  .modal-actions{display:flex;gap:12px}
+  @media(max-width:680px){
+    .card-body,.card-header{padding:20px}
+    .exam-layout{grid-template-columns:1fr}
+    .nav-panel{max-height:180px;border-right:none;border-bottom:1px solid var(--gray-200)}
+    .nav-grid{grid-template-columns:repeat(8,1fr)}
+    .question-area{padding:20px}
+    .login-grid{grid-template-columns:1fr 1fr}
+    .result-grid{grid-template-columns:1fr}
+    .q-actions{flex-wrap:wrap}
+    .exam-topbar{flex-direction:column;align-items:flex-start}
+  }
+  @media(max-width:400px){.nav-grid{grid-template-columns:repeat(6,1fr)}}
+  .nav-panel::-webkit-scrollbar{width:4px}
+  .nav-panel::-webkit-scrollbar-track{background:transparent}
+  .nav-panel::-webkit-scrollbar-thumb{background:var(--gray-300);border-radius:99px}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="screen-login" class="screen active">
+  <div class="card">
+    <div class="card-header">
+      <div class="badge">CBT Online · Bahasa Indonesia</div>
+      <h1 class="header-title">Ujian Bahasa Indonesia<br>Universitas Terbuka</h1>
+      <p class="header-sub">Masukkan data peserta untuk memulai ujian</p>
+    </div>
+    <div class="card-body">
+      <div class="login-grid">
+        <div class="info-box"><div class="ib-val">50</div><div class="ib-lbl">Total Soal</div></div>
+        <div class="info-box"><div class="ib-val">120'</div><div class="ib-lbl">Waktu Ujian</div></div>
+        <div class="info-box"><div class="ib-val">Urut</div><div class="ib-lbl">Soal 1–50</div></div>
+      </div>
+      <div class="form-group">
+        <label for="inp-name">Nama Lengkap Peserta *</label>
+        <input type="text" id="inp-name" placeholder="Contoh: Siti Rahayu" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label for="inp-nim">NIM / Nomor Peserta (opsional)</label>
+        <input type="text" id="inp-nim" placeholder="Contoh: 859XXXXXXX" autocomplete="off">
+      </div>
+      <button class="btn btn-primary btn-full btn-lg" onclick="startExam()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 3l14 9L5 21V3z"/></svg>
+        Mulai Ujian
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="screen-exam" class="screen">
+  <div class="card">
+    <div class="exam-topbar">
+      <div class="participant-info">
+        <div class="avatar" id="av-init">?</div>
+        <div>
+          <div class="participant-name" id="av-name">—</div>
+          <div class="participant-sub">Bahasa Indonesia · UT</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div class="timer-box" id="timer-display">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span id="timer-text">120:00</span>
+        </div>
+        <button class="btn btn-danger" onclick="confirmFinish()">Selesai Ujian</button>
+      </div>
+    </div>
+    <div class="exam-layout">
+      <div class="nav-panel">
+        <div class="nav-panel-title">Navigasi Soal</div>
+        <div class="nav-grid" id="nav-grid"></div>
+        <div class="nav-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--teal-600)"></div> Sudah dijawab</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--white);border:1.5px solid var(--gray-300)"></div> Belum dijawab</div>
+        </div>
+        <div style="margin-top:16px;padding:10px;background:var(--teal-50);border-radius:8px;">
+          <div style="font-size:11px;color:var(--gray-600);">Dijawab: <strong id="answered-count" style="color:var(--teal-600)">0</strong> / 50</div>
+        </div>
+      </div>
+      <div class="question-area">
+        <div class="q-meta">
+          <span class="q-counter" id="q-counter">Soal 1 / 50</span>
+          <div class="q-progress"><div class="q-progress-fill" id="q-progress-fill" style="width:2%"></div></div>
+          <span class="q-answered-count" id="q-answered-count">0 dijawab</span>
+        </div>
+        <div class="q-text" id="q-text">Memuat soal...</div>
+        <div class="options" id="options-container"></div>
+        <div class="q-actions">
+          <button class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            Sebelumnya
+          </button>
+          <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">
+            Berikutnya
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="screen-result" class="screen">
+  <div class="card">
+    <div class="card-header">
+      <div class="badge">Hasil Ujian</div>
+      <h1 class="header-title">Bahasa Indonesia · UT</h1>
+      <p class="header-sub" id="res-date">—</p>
+    </div>
+    <div class="card-body">
+      <div style="text-align:center;padding:0 0 20px;">
+        <div class="score-circle" id="score-circle" style="--pct:0">
+          <div class="score-val" id="res-score-val">0</div>
+        </div>
+        <div class="result-name" id="res-name">—</div>
+        <div class="result-sub" id="res-nim">—</div>
+      </div>
+      <div class="result-status" id="res-status">—</div>
+      <div class="result-grid">
+        <div class="result-card green"><div class="rv" id="res-correct">0</div><div class="rl">Jawaban Benar</div></div>
+        <div class="result-card red"><div class="rv" id="res-wrong">0</div><div class="rl">Jawaban Salah</div></div>
+        <div class="result-card teal"><div class="rv" id="res-skipped">0</div><div class="rl">Tidak Dijawab</div></div>
+      </div>
+      <div style="margin-bottom:20px;">
+        <div style="font-size:13px;color:var(--gray-600);margin-bottom:6px;">Persentase Keberhasilan</div>
+        <div style="height:10px;background:var(--gray-200);border-radius:99px;overflow:hidden;">
+          <div id="pct-bar" style="height:100%;background:linear-gradient(90deg,var(--teal-500),var(--teal-600));border-radius:99px;transition:width 1s ease;width:0%"></div>
+        </div>
+        <div style="font-size:13px;color:var(--teal-600);font-weight:700;margin-top:6px;" id="pct-text">0%</div>
+      </div>
+      <button class="btn btn-primary btn-full" style="margin-bottom:12px;" onclick="retakeExam()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+        Ulangi Ujian
+      </button>
+      <div class="answer-review">
+        <div class="review-title">Pembahasan Jawaban</div>
+        <div id="review-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal">
+    <div class="modal-icon">⚠️</div>
+    <div class="modal-title">Selesaikan Ujian?</div>
+    <div class="modal-body" id="modal-body-text">Apakah Anda yakin ingin mengakhiri ujian sekarang?</div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeModal()">Batal</button>
+      <button class="btn btn-danger" style="flex:1" onclick="finishExam()">Ya, Selesai</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SOAL_BANK = [
+  {
+    id: 1,
+    text: `Undang-undang hak cipta hak cipta berfungsi melindungi karya cipta setiap warga. Karya cipta yang dilindungi adalah sebagai berikut, kecuali …`,
+    options: {
+      A: `seluruh karya seni`,
+      B: `buku yang diterbitkan`,
+      C: `hasil rapat terbuka`,
+      D: `fotografi`,
+    }
+  },
+  {
+    id: 2,
+    text: `Karya ilmiah yang bermutu lahir dari proses penelitian yang lepas dari rasa takut terhadap penyandang dana, merdeka dalam memilih, melakukan analisis, dan menafsirkan data atas dasar prosedur keilmuan. Pernyataan tersebut merupakan kriteria penulisan karya ilmiah yang bersifat ....`,
+    options: {
+      A: `jujur`,
+      B: `bebas`,
+      C: `reliabel`,
+      D: `teliti`,
+    }
+  },
+  {
+    id: 3,
+    text: `Ilustrasi yang menunjukkan penggunaan bahasa sebagai alat pemersatu bangsa,….`,
+    options: {
+      A: `Aay dan Narti salah paham karena penggunaan kata atos yang di Sunda artinya sudah dianggap menghina Narti karena atos menurut bahasa Jawa berarti keras`,
+      B: `Warga Kelurahan Ampera terdiri atas berbagai suku bangsa, maka Pak Lurah berpidato menggunakan bahasa Indonesia`,
+      C: `Bu Camat menggunakan bahasa Sunda untuk memudahkan masyarakat Ciamis memahami apa yang disampaikan`,
+      D: `Bu Rangga baru pindah ke Desa Tarogong. Ia memperkenalkan diri menggunakan bahasa Tarogong sebagai upaya agar para tetangganya memahami ucapan.`,
+    }
+  },
+  {
+    id: 4,
+    text: `Selama pendudukan Jepang bahasa Indonesia dipakai sebagai bahasa ….`,
+    options: {
+      A: `resmi di dalam acara kenegaraan`,
+      B: `pergaulan di dalam masyarakat`,
+      C: `jurnalis atau persuratkabaran`,
+      D: `pengantar di semua tingkat pendidikan`,
+    }
+  },
+  {
+    id: 5,
+    text: `Menteri Pendidikan dan Kebudayaan, Nadiem Makarim menyampaikan empat program pokok kebijakan pendidikan Merdeka Belajar. Program tersebut meliputi perubahan pada Ujian Sekolah Berstandar Nasional (USBN), Ujian Nasional (UN), Rencana Pelaksanaan Pembelajaran (RPP), dan Peraturan Penerimaan Peserta Didik Baru (PPDB) Zonasi.“Empat program pokok kebijakan pendidikan tersebut akan menjadi arah pembelajaran ke depan yang fokus pada arahan presiden dan wakil presiden dalam meningkatkan kualitas sumber daya manusia," kata Nadiem di Jakarta, Rabu, 11 Desember 2019. Untuk penyelenggaraan USBN pada 2020 akan diterapkan dengan ujian yang diselenggarakan hanya oleh sekolah. Ujian tersebut dilakukan untuk menilai kompetensi siswa yang dapat dilakukan dalam bentuk tes tertulis atau bentuk penilaian lainnya yang lebih komprehensif, seperti portofolio dan penugasan (tugas kelompok, karya tulis, dan sebagainya). Ide pokok paragraf tersebut adalah....`,
+    options: {
+      A: `Program USBN, UN, dan RPP`,
+      B: `Program PPDB Zonasi`,
+      C: `Paparan Menteri Pendidikan dan Kebudayaan Nadiem Makarim`,
+      D: `Empat program pokok kebijakan pendidikan Merdeka Belajar`,
+    }
+  },
+  {
+    id: 6,
+    text: `Kegiatan membaca berikut ini yang termasuk kegiatan membaca dengan teknik skimming adalah ....`,
+    options: {
+      A: `Yudi membaca daftar menu makanan sebuah rumah makan`,
+      B: `Yudi bagian-bagian penting teks dalam sebuah topik bacaan`,
+      C: `Yudi mencari arti kata “teknik” dalam kamus`,
+      D: `Yudi jadwal keberangkatan bus transjakarta`,
+    }
+  },
+  {
+    id: 7,
+    text: `Sastra pada masa kini sudah tidak seberkembang dulu. Tidak banyak lagi para pelajar yang bersastra atau ikut di dalam sanggar sastra. Sanggar sastra pun sudah banyak yang mati. Padahal sastra sangat penting untuk mengasah karakter siswa. Hal tersebut menjadi dasar dilakukannya penelitian tentang hubungan karya sastra dengan Pendidikan karakter. Di dalam karya ilmiah, uraian di atas merupakan bagian dari ....`,
+    options: {
+      A: `isi`,
+      B: `kesimpulan`,
+      C: `latar belakang`,
+      D: `masalah`,
+    }
+  },
+  {
+    id: 8,
+    text: `Di dalam kegiatan membaca, pembaca membuat catatan-catatan penting dan ringkasan sebagai hasil membaca. Langkah tersebut merupakan langkah kegiatan membaca teknik SQ3R yaitu....`,
+    options: {
+      A: `review`,
+      B: `question`,
+      C: `recite`,
+      D: `survey`,
+    }
+  },
+  {
+    id: 9,
+    text: `PQRST merupakan teknik membaca yang tahapannya adalah sebagai berikut ….`,
+    options: {
+      A: `survey, membuat pertanyaan tujuan, membaca, mencatat bagian penting, menemukan jawaban atas pertanyaan`,
+      B: `membaca sekilas/pratinjau, membuat pertanyaan tujuan, membaca, membuat catatan penting, menemukan jawaban atas pertanyaan`,
+      C: `modal pengetahuan, pengetahuan yang diinginkan, membaca/mencari pengetahuan, memperoleh pengetahuan`,
+      D: `pratinjau, membuat pertanyaan, membaca/mencari pengetahuan yang diperlukan, mencatat pengetahuan yang didapat`,
+    }
+  },
+  {
+    id: 10,
+    text: `Berikut ini yang ditulis  pada bagian isi atau bahasan karya ilmiah adalah ....`,
+    options: {
+      A: `tujuan dan penjelasan tentang gambaran umum yang akan dibahas`,
+      B: `rumusan masalah, tujuan, dan pembahasan yang terdiri atas sub-sub judul bahasan`,
+      C: `pembuka, rumusan tujuan dari tulisan yang akan dikembangkan`,
+      D: `menjabarkan masalah yang ada dan solusi menyelesaikan masalah`,
+    }
+  },
+  {
+    id: 11,
+    text: `Banyak buku tentang informasi teknologi diterjemahkan ke dalam bahasa Indonesia. Hal tersebut berarti bahasa Indonesia berfungsi sebagai....`,
+    options: {
+      A: `alat perhubungan dalam tingkat nasional`,
+      B: `bahasa resmi negara`,
+      C: `alat pengembangan ilmu pengetahuan dan teknologi`,
+      D: `alat pengembangan kebudayaan`,
+    }
+  },
+  {
+    id: 12,
+    text: `Penjelasan pengertian penyuntingan paling tepat adalah....`,
+    options: {
+      A: `menyiapkan naskah siap cetak atau siap terbit dengan memerhatikan segi sistematika penyajian, isi, dan bahasa.`,
+      B: `memerhatikan bahasa merujuk pada kaidah bahasa atau kaidah tulis`,
+      C: `menyajikan dengan urutan gagasan atau pengorganisasian gagasan`,
+      D: `berkenaan dengan kebenaran yang ditulis`,
+    }
+  },
+  {
+    id: 13,
+    text: `Dalam menyunting bahasa di suatu karya ilmiah, hal yang perlu diperhatikan adalah….`,
+    options: {
+      A: `plagiarisme`,
+      B: `kaidah tata tulis`,
+      C: `urutan penyajian gagasan`,
+      D: `berkenaan dengan kebenaran data`,
+    }
+  },
+  {
+    id: 14,
+    text: `Pernyataan yang sesuai untuk konsep membaca intensif adalah ….`,
+    options: {
+      A: `membaca bahan bacaan secara cepat`,
+      B: `membaca bahan bacaan secara sepintas`,
+      C: `membaca secara cermat dan memiliki tujuan`,
+      D: `membaca bagian-bagian tertentu materi bacaan`,
+    }
+  },
+  {
+    id: 15,
+    text: `Pembaca mengambil fakta-fakta seperti yang ada dalam teks atau informasi tersurat dalam teks tulis. Tahap ini memerlukan sedikit interpretasi dan pertimbangan. Pernyataan tersebut merupakan pengertian pemahaman....`,
+    options: {
+      A: `objektif`,
+      B: `subjektif`,
+      C: `literal`,
+      D: `inferensial`,
+    }
+  },
+  {
+    id: 16,
+    text: `Berikut ini yang merupakan contoh kegiatan membaca ekstensif adalah ….`,
+    options: {
+      A: `Pak Iwan membaca beberapa iklan penjual rumah`,
+      B: `Ira membaca beberapa berita di surat kabar`,
+      C: `Syifa baru kelas II SD tetapi sudah pandai membaca`,
+      D: `Bu Rina membacakan buku cerita binatang`,
+    }
+  },
+  {
+    id: 17,
+    text: `“Horras Bah!” Seorang pembicara di dalam pembukaan pidatonya menggunakan ujaran tersebut. Beberapa pendengar merasa tidak nyaman dengan ujaran tersebut mengingat pembicara sedang berbicara dalam situasi formal di hadapan beragam suku. Dalam kaitannya dengan berbicara formal pembicara menyalahi ciri dari sisi....`,
+    options: {
+      A: `penalaran`,
+      B: `gaya bahasa`,
+      C: `kalimat efektif`,
+      D: `pilihan kata`,
+    }
+  },
+  {
+    id: 18,
+    text: `Maksud dari pada penelitian ini sebagai upaya mengembangkan modul pengembangan kepribadian bagi siswa kelas X yang berfungsi sebagai media dalam pelaksanaan layanan bimbingan pribadi di SMA Tiga Maret (GAMA) Yogyakarta. Penulisan tujuan pada abstrak ini salah, perbaikannya adalah ....`,
+    options: {
+      A: `Ini adalah penelitian untuk siswa kelas x dalam bidang pengembangan kepribadian`,
+      B: `Penelitian ini bertujuan untuk mengembangkan modul pengembangan kepribadian bagi siswa kelas X`,
+      C: `Modul tentang pengembangan kepribadian ini untuk memudahkan penelitian siswa`,
+      D: `Penelitian ini merupakan media yang digunakan untuk membimbing siswa SMA`,
+    }
+  },
+  {
+    id: 19,
+    text: `Penulisan abstrak berbahasa Inggris berbeda dengan yang ditulis dalam bahasa Indonesia. Ketentuannya adalah….`,
+    options: {
+      A: `abstrak berbahasa Indonesia untuk artikel berbahasa Indonesia sedangkan abstrak berbahasa Inggris untuk artikel berbahasa Inggris`,
+      B: `abstrak berbahasa Inggris untuk artikel berbahasa Indonesia, sedangkan abstrak berahasa Indonesia untuk artikel berbahasa Inggris`,
+      C: `abstrak berbahasa Inggris untuk artikel berbahasa Indonesia pada jurnal internasional`,
+      D: `abstrak berbahasa Indonesia untuk artikel berbahasa Inggris pada jurnal internasional`,
+    }
+  },
+  {
+    id: 20,
+    text: `Kegiatan berbicara formal memiliki beberapa ciri, misalnya seminar memiliki peserta yang terbatas karena ….`,
+    options: {
+      A: `tempat atau ruangan yang sempit`,
+      B: `dibatasi oleh fokus pembicaraan`,
+      C: `jumlah konsumsi yang tersedia`,
+      D: `keterbatasan waktu panitia`,
+    }
+  },
+  {
+    id: 21,
+    text: `PERAN SASTRA ANAK DALAM PEMBIASAAN MEMBACA SEJAK ANAK USIA DINI SEBAGAI PONDASI PEMBENTUKAN KARAKTER YANG BERIDENTITAS NASIONAL Abstrak (1)Sastra anak merupakan pondasi utama dalam pembentukan moral bangsa Indonesia yang berkarakter identitas nasional bangsa Indonesia. Pembiasaan membaca sejak anak usia dini dalam hal ini pemerolehan keaksaraan adalah proses kognitif untuk memiliki pengetahuan dan keterampilan keaksaraan dalam hal ini membaca. (2)Pembelajaran keaksaraan sangat kompleks dan menggunakan berbagai macam media antara lain sastra anak. Peran sastra anak dan pembiasaan membaca dapat ditelusuri melalui manfaat sastra anak. (3)Melalui karya sastra, anak-anak melihat bagaimana tokoh menangani masalah yang dihadapi. (4)Proses identifikasi dengan tokoh membuat mereka dapat mengatasi masalahnya sendiri. Selain itu, mereka akan memahami perasaan orang lain; Karya sastra membantu perkembangan bahasa, perkembangan kognitif, perkembangan kepribadian, dan perkembangan sosial anak. (5)Pembentukan karakter dan identitas nasional yang berbasis sastra anak dapat dilakukan dengan memberikan bacaan sastra anak kepada anak-anak sejak usia dini. Sastra anak berfungsi sebagai media pendidikan dan hiburan, membentuk karakter anak, serta menuntun kecerdasan emosi anak. Pendidikan dalam sastra anak memuat amanat tentang moral. Kata kunci : Sastra anak, membaca, karakter Dari abstrak tersebut, deskripsi tentang hasil penelitian terdapat pada ….`,
+    options: {
+      A: `1&2`,
+      B: `3`,
+      C: `4`,
+      D: `5`,
+    }
+  },
+  {
+    id: 22,
+    text: `Saya sangatlah mencintai demokrasi. Tapi apalah daya, saya hanyalah rakyat biasa. Wajah saya tak akan mungkin dimuat di dalam koran. Wajah saja tak dikenali oleh banyak orang. Perjuangan yang saya lakukan mungkin hanya sebatas tingkat RT saja. Berdasarkan alur komunikasi dalam berbicara, kegiatan berbicara tokoh “saya” dalam kutipan teks tersebut termasuk ragam bicara ....`,
+    options: {
+      A: `monolog`,
+      B: `dialog`,
+      C: `polilog`,
+      D: `retoris`,
+    }
+  },
+  {
+    id: 23,
+    text: `Sebelum melakukan kegiatan berbicara, pembicara menyiapkan persoalan yang diperbincangkan, membuat daftar pertanyaan, menentukan arah permasalahan yang digali, dan menentukan narasumber. Kegiatan tersebut merupakan langkah persiapan pada kegiatan berbicara yaitu ....`,
+    options: {
+      A: `wawancara`,
+      B: `diskusi kelompok`,
+      C: `debat`,
+      D: `ceramah`,
+    }
+  },
+  {
+    id: 24,
+    text: `Abstrak proposal dibuat secara berbeda dengan abstrak hasil penelitian. Abstrak artikel berbeda dengan abstrak laporan penelitian. Hal tersebut menunjukkan bahwa abstrak disusun  .....`,
+    options: {
+      A: `representatif`,
+      B: `berdiri sendiri`,
+      C: `jelas`,
+      D: `sesuai tujuan`,
+    }
+  },
+  {
+    id: 25,
+    text: `Contoh isi dari simpulan suatu makalah adalah….`,
+    options: {
+      A: `Dari hasil penelitian ini diharapkan masih ada keberlanjutan penelitian guna memperkuat teori Brownson.`,
+      B: `Jumlah pengguna media sosial di kalangan anak usia sekolah dasar makin meningkat karena pengaruh lingkungan.`,
+      C: `Penelitian ini membahas tentang bagaimana korelasi antara penggunaan dawai dan kedudukan sosial.`,
+      D: `Setelah dirumuskan masalahnya, dapat diketahui tujuan penelitian yaitu mendeskripsikan tingkat kedewasaan dilihat dari pemahaman berita hoaks.`,
+    }
+  },
+  {
+    id: 26,
+    text: `Berikut ini contoh kalimat ilmiah yang memiliki ciri-ciri kehematan….`,
+    options: {
+      A: `Penelitian ini mengenai tentang kepedulian masyarakat pesisir pantai Selatan terhadap lingkungan.`,
+      B: `Omnibus law merupakan suatu metode untuk merangkum beberapa hukum-hukum menjadi satu topik atau tema.`,
+      C: `Dari hasil penelitian ini, diharapkan dapat menjadi referensi bagi untuk penelitian selanjutnya.`,
+      D: `Kemandirian belajar pada mahasiswa Universitas Terbuka masih dinilai kurang.`,
+    }
+  },
+  {
+    id: 27,
+    text: `Seorang motivator di depan khalayak menyatakan bahwa “Katanya mau punya hidup enak kok masih hitung-hitungan buat investasi otak?” Pernyataan ini menyadarkan pendengar bahwa perlunya mengikuti workshop pelatihan otak yang dilatih oleh sang motivator. Dilihat dari tujuan motivator menyatakan itu maka ragam berbicara motivator tersebut adalah….`,
+    options: {
+      A: `Argumentatif`,
+      B: `Persuasif`,
+      C: `Eksposif`,
+      D: `Deskriptif`,
+    }
+  },
+  {
+    id: 28,
+    text: `Mobil dengan harga angsuran 1,6 juta adalah ….`,
+    options: {
+      A: `xenia air bag`,
+      B: `sirion`,
+      C: `grand max`,
+      D: `luxio`,
+    }
+  },
+  {
+    id: 29,
+    text: `Salah satu presentasi yang baik adalah….`,
+    options: {
+      A: `dibuka dengan suara yang keras dan antusias`,
+      B: `menampilkan slide yang modern`,
+      C: `menyampaikan materi dengan meyakinkan`,
+      D: `menghadapi sesi tanya jawab dengan santai`,
+    }
+  },
+  {
+    id: 30,
+    text: `Pengembangan karya ilmiah dapat menggunakan beragam teknik. Contoh penggunaan pengembangan teknik analogi adalah … .`,
+    options: {
+      A: `Lembaga pendidikan dapat disetarakan dengan rumah makan. Jika rumah makan melayani konsumen untuk memperoleh makanan, lembaga pendidikan melayani peserta didik dalam menimba pengetahuan. Jika rumah makan dikenal masyakat dengan pelayanannya yang baik dan makanannya yang lezat, lembaga pendidikan akan dikenal masyarakt sebagai lembaga pendidikan yang berkualitas.`,
+      B: `Dalam karang-mengarang atau tulis-menulis dituntut beberapa kemampuan, yakni kemampuan yang berhubungan dengan kebahasaan dan kemampuan pengembangan atau penyajian. Kemampuan kebahasaan meliputi penguasaan terhadap unsur-unsur bahasa sedangkan kemampuan menulis meliputi pengauasaan terhadap kaidah-kaidah penulisan.`,
+      C: `Pantun dan syair memiliki beberapa perbedaan. Pertama, pantun berasal dari tanah Nusantara, syair berasal dari Jazirah Arab. Kedua, pantun dibangun dari sampiran dan isi, syair dibangun dari isi saja. Ketiga, pantun bersajak a-b-a-b, syair bersajak a-a-a-a.`,
+      D: `Sejak semula perencanaan penggalian Terusan Panama dihadapkan pada tiga masalah besar, yakni (1) politik, (2) geologi, dan (3) sosial. Ketiga masalah itu dipaparkan berikut.`,
+    }
+  },
+  {
+    id: 31,
+    text: `“Suasana di rumahnya sangat sepi sekali.” Kalimat tersebut termasuk kalimat tidak efektif. Perbaikan kalimat tersebut adalah....`,
+    options: {
+      A: `Suasana rumahnya sepi.`,
+      B: `Suasana di rumahnya sepi.`,
+      C: `Suasana rumahnya sepi sekali.`,
+      D: `Suasana di rumahnya sangat sepi.`,
+    }
+  },
+  {
+    id: 32,
+    text: `Ikhtisar atau ringkasan dari teks laporan penelitian atau artikel disebut ....`,
+    options: {
+      A: `abstrak`,
+      B: `sinopsis`,
+      C: `simpulan`,
+      D: `rangkuman`,
+    }
+  },
+  {
+    id: 33,
+    text: `Selain latar belakang, rumusan masalah, metode penelitian, dan hasil penelitian, isi abstrak juga harus memuat….`,
+    options: {
+      A: `pembahasan penelitian`,
+      B: `daftar pustaka`,
+      C: `simpulan penelitian`,
+      D: `nama dan jabatan peneliti`,
+    }
+  },
+  {
+    id: 34,
+    text: `Perhatikan kalimat berikut! Penulis buku ini bernama lengkap Dr Syamsul Wahyu  MA. Terdapat kesalahan penerapan ejaan pada kalimat tersebut, perbaikannya adalah....`,
+    options: {
+      A: `Penulis buku ini bernama lengkap Dr Syamsul Wahyu, MA`,
+      B: `Penulis buku ini bernama lengkap Dr. Syamsul Wahyu, M.A.`,
+      C: `Penulis buku ini bernama lengkap DR. Syamsul Wahyu, M.A.`,
+      D: `Penulis buku ini bernama lengkap dr Syamsul Wahyu, MA`,
+    }
+  },
+  {
+    id: 35,
+    text: `Berikut ini yang merupakan pengertian paragraf adalah ....`,
+    options: {
+      A: `unsur atau satuan bahasa terkecil yang dapat berdiri sendiri`,
+      B: `gabungan dua kata atau lebih yang bersifat nonpredikatif`,
+      C: `suatu kumpulan dari kesatuan pikiran yang kedudukanya lebih tinggi dan lebih luas daripada kalimat`,
+      D: `kata atau rangkaian kata yang dapat berdiri sendiri dan menyatakan makna yang lengkap`,
+    }
+  },
+  {
+    id: 36,
+    text: `Andi menyimak penjelasan dosen lalu menyalin bagian-bagian yang dianggapnya penting. Keterampilan berbahasa yang diterapkan Andi adalah keterampilan berbahasa ….`,
+    options: {
+      A: `tulis-lisan`,
+      B: `lisan-tulis`,
+      C: `tulis-lisan-tulis`,
+      D: `lisan-tulis-lisan`,
+    }
+  },
+  {
+    id: 37,
+    text: `Satu dari beberapa alasan bahasa Melayu dipilih sebagai dasar lahirnya bahasa Indonesia adalah....`,
+    options: {
+      A: `Suku Melayu merupakan suku bangsa terbesar di Indonesia`,
+      B: `Bahasa Melayu milik bangsa Indonesia`,
+      C: `Bahasa Melayu menjadi bahasa perhubungan atau lingua franca`,
+      D: `Suku bangsa Melayu pada umunya para bangsawan`,
+    }
+  },
+  {
+    id: 38,
+    text: `Piranti kohesi biasanya terdapat pada paragraf yang baik. Yang dimaksud dengan piranti kohesi adalah….`,
+    options: {
+      A: `alat untuk melekatkan paragraf satu dengan paragraf yang lain agar menjadi satu wacana utuh`,
+      B: `pikiran yang menjelaskan gagasan utama agar timbul pengertian yang serasi di dalam paragraf`,
+      C: `bentuk-bentuk bahasa yang menghubungkan antarunsur sehingga terbentuk satu pengertian`,
+      D: `bagian dari paragraf yang menjadi pusat gagasan atau ide pokok`,
+    }
+  },
+  {
+    id: 39,
+    text: `Kegiatan menyimak berikut ini yang membutuhkan keterampilan menyimak interaktif adalah ....`,
+    options: {
+      A: `menonton sinetron`,
+      B: `menonton berita di telivisi`,
+      C: `menyimak pidato presiden`,
+      D: `wawancara dengan guru teladan`,
+    }
+  },
+  {
+    id: 40,
+    text: `“Hasil pekerjaan kamu hari ini lebih bagus dari kemarin.” Kalimat di atas mengandung kesalahan pilihan kata, yaitu kata ....`,
+    options: {
+      A: `hasil`,
+      B: `ini`,
+      C: `dari`,
+      D: `kemarin`,
+    }
+  },
+  {
+    id: 41,
+    text: `Kegiatan berbicara formal memiliki tahapan-tahapan tertentu. Oleh sebab itu, kegiatan bericara memerlukan persiapan. Piranti kohesi berupa konjungsi pada paragraf di atas terdapat pada frase adalah....`,
+    options: {
+      A: `berbicara formal`,
+      B: `oleh sebab itu`,
+      C: `kegiatan berbicara`,
+      D: `memerlukan persiapan`,
+    }
+  },
+  {
+    id: 42,
+    text: `Keterampilan berbahasa bersifat reseptif dan produktif. Contoh kegiatan berbahasa yang bersifat reseptif adalah ....`,
+    options: {
+      A: `Kakak sedang mengerjakan tugas kuliah.`,
+      B: `Adik sedang membaca buku cerita.`,
+      C: `Saya menyusun proposal penelitian.`,
+      D: `Ayah akan mengikuti rapat manajemen kantor.`,
+    }
+  },
+  {
+    id: 43,
+    text: `Penulis karya ilmiah tidak boleh mencuri ide orang lain, menyembunyikan salah satu bagian dari prosedur penelitian, dan tidak mencantumkan nama anggota lain yang ikut dalam penelitian. Hal tersebut  menjelaskan etika dalam menulis karya ilmiah berupa....`,
+    options: {
+      A: `hal buruk yang tidak boleh dilakukan`,
+      B: `kejujuran`,
+      C: `menghargai hak orang lain`,
+      D: `bertanggung jawab`,
+    }
+  },
+  {
+    id: 44,
+    text: `Pencuriaan proses, objek dan/atau hasil dalam mengajukan usul penelitian, melaksanakannya, menilainya dan dalam melaporkan hasil-hasil suatu penelitian, seperti pencurian gagasan, pemikiran, proses, objek dan hasil penelitian, baik dalam bentuk data atau kata-kata, termasuk bahan yang diperoleh melalui penelitian terbatas (bersifat rahasia), usulan rencana penelitian dan naskah orang lain tanpa menyatakan penghargaan. Pengertian tersebut menjelaskan istilah....`,
+    options: {
+      A: `plagiat`,
+      B: `plagiarisme`,
+      C: `plagiator`,
+      D: `duplikation`,
+    }
+  },
+  {
+    id: 45,
+    text: `Bahasa itu memiliki fungsi, misal ada kalimat “Saya hari ini siap beraktivitas” atau “Tolong saya ditegur jika melakukan kesalahan.” Dari kedua contoh tersebut, dapat didefinisikan bahasa memiliki fungsi, yaitu….`,
+    options: {
+      A: `hanya dapat dimengerti oleh diri sendiri dan orang lain`,
+      B: `bunyi yang teratur dan tersistem sehingga harmonis dan dapat dicerna`,
+      C: `sebagai alat yang digunakan untuk berinteraksi dengan diri sendiri dan orang lain`,
+      D: `memiliki kelengkapan fungsi kalimat seperti subjek, predikat, dan objek`,
+    }
+  },
+  {
+    id: 46,
+    text: `Berikut ini adalah bentuk kalimat efektif….`,
+    options: {
+      A: `Prinsip kerja sama merupakan ide yang dikemukakan grice`,
+      B: `Dia mengatakan bahwa prinsip kerjasama berfungsi untuk mengatur tuturan`,
+      C: `Apa yang harus dikatakan oleh peserta dalam aktifitas bertutur?`,
+      D: `Sebelum Anda melanjutkan pembelajaran ini, praktikkan ilmu yang sudah Anda dapatkan!`,
+    }
+  },
+  {
+    id: 47,
+    text: `Bahasa memberi gambaran secara rinci apa-apa yang disampaikan. Pernyataan tersebut menjelaskan bahasa berfungsi ….`,
+    options: {
+      A: `sinyal`,
+      B: `dekskriptif`,
+      C: `argumentatif`,
+      D: `ekspresif`,
+    }
+  },
+  {
+    id: 48,
+    text: `Cap cip cup terebang kuncup; beli kecap buat bang Ucup. Permainan kata seperti contoh tersebut merupakan sifat bahasa yaitu....`,
+    options: {
+      A: `dinamis`,
+      B: `manusiawi`,
+      C: `indah`,
+      D: `variatif`,
+    }
+  },
+  {
+    id: 49,
+    text: `Memiliki niat yang baik merupakan satu cara menghindari plagiarisme, maksudnya adalah ....`,
+    options: {
+      A: `penulis tidak berniat menjual hasil karyanya`,
+      B: `penulis akan memberikan hasil karyanya kepada orang lain`,
+      C: `penulis akan berlaku jujur dalam berkarya`,
+      D: `penulis akan banyak membaca untuk mendukung tulisannya`,
+    }
+  },
+  {
+    id: 50,
+    text: `Kutipan pada penelitiannya diambil daripada jurnal bertaraf internasional. Penggunaan kata ‘daripada’ pada kalimat di atas salah. Kata yang tepat adalah….`,
+    options: {
+      A: `oleh`,
+      B: `dari`,
+      C: `pada`,
+      D: `dalam`,
+    }
+  },
+];
+
+// ══════════════════════════════════════════
+// KUNCI JAWABAN — Isi/verifikasi sendiri
+// Format: { nomor_soal: 'A'/'B'/'C'/'D' }
+// ══════════════════════════════════════════
+const KUNCI_JAWABAN = {
+  1:  'C',  // hasil rapat terbuka (tidak dilindungi UU hak cipta)
+  2:  'B',  // bebas (merdeka dalam memilih)
+  3:  'B',  // Pak Lurah berpidato menggunakan bahasa Indonesia
+  4:  'D',  // pengantar di semua tingkat pendidikan
+  5:  'D',  // Empat program pokok kebijakan pendidikan Merdeka Belajar
+  6:  'A',  // membaca daftar menu (skimming = membaca cepat)
+  7:  'C',  // latar belakang
+  8:  'C',  // recite (mencatat/meringkas hasil membaca SQ3R)
+  9:  'B',  // pratinjau, pertanyaan, membaca, catatan, jawaban (PQRST)
+  10: 'D',  // menjabarkan masalah dan solusi (isi/bahasan)
+  11: 'C',  // alat pengembangan ilmu pengetahuan dan teknologi
+  12: 'A',  // menyiapkan naskah siap cetak dengan memerhatikan...
+  13: 'B',  // kaidah tata tulis
+  14: 'C',  // membaca secara cermat dan memiliki tujuan
+  15: 'C',  // literal (informasi tersurat)
+  16: 'B',  // Ira membaca beberapa berita (ekstensif = banyak bahan)
+  17: 'D',  // pilihan kata (diksi yang tidak tepat dalam situasi formal)
+  18: 'B',  // Penelitian ini bertujuan untuk mengembangkan modul...
+  19: 'C',  // abstrak Inggris untuk artikel Indonesia di jurnal internasional
+  20: 'B',  // dibatasi oleh fokus pembicaraan
+  21: 'D',  // 5 (deskripsi hasil penelitian)
+  22: 'A',  // monolog (berbicara sendiri/satu arah)
+  23: 'A',  // wawancara (membuat daftar pertanyaan, menentukan narasumber)
+  24: 'D',  // sesuai tujuan
+  25: 'B',  // simpulan = fakta yang ditemukan (bukan saran/tujuan)
+  26: 'D',  // Kemandirian belajar... (hemat, tidak mubazir)
+  27: 'B',  // Persuasif (menyadarkan pendengar untuk ikut workshop)
+  28: 'C',  // grand max (soal berkaitan dengan iklan)
+  29: 'C',  // menyampaikan materi dengan meyakinkan
+  30: 'A',  // analogi (lembaga pendidikan = rumah makan)
+  31: 'D',  // Suasana di rumahnya sangat sepi. (hilangkan "sekali")
+  32: 'A',  // abstrak
+  33: 'C',  // simpulan penelitian
+  34: 'B',  // Dr. Syamsul Wahyu, M.A.
+  35: 'C',  // kumpulan kesatuan pikiran lebih tinggi dari kalimat
+  36: 'B',  // lisan-tulis (menyimak lalu menyalin/menulis)
+  37: 'C',  // bahasa Melayu menjadi lingua franca
+  38: 'C',  // bentuk-bentuk bahasa yang menghubungkan antarunsur
+  39: 'D',  // wawancara dengan guru teladan (interaktif = dua arah)
+  40: 'C',  // "dari" seharusnya "daripada"
+  41: 'B',  // oleh sebab itu (konjungsi antarkalimat)
+  42: 'B',  // Adik sedang membaca buku cerita (reseptif)
+  43: 'B',  // kejujuran
+  44: 'B',  // plagiarisme (definisi lengkap tentang pencurian penelitian)
+  45: 'C',  // alat untuk berinteraksi dengan diri sendiri dan orang lain
+  46: 'D',  // kalimat efektif (logis, hemat, tidak ambigu)
+  47: 'B',  // deskriptif (memberi gambaran rinci)
+  48: 'C',  // indah (permainan bunyi/estetis)
+  49: 'C',  // penulis akan berlaku jujur dalam berkarya
+  50: 'B',  // dari
+};
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let state = {
+  name:'', nim:'',
+  questions:[],
+  answers:{},
+  current:0,
+  timer:null,
+  secondsLeft:120*60,
+  finished:false
+};
+
+function formatTime(s){
+  const m=Math.floor(s/60),sec=s%60;
+  return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+}
+
+function startExam(){
+  const name=document.getElementById('inp-name').value.trim();
+  if(!name){alert('Harap masukkan nama lengkap peserta terlebih dahulu.');document.getElementById('inp-name').focus();return;}
+  state.name=name;
+  state.nim=document.getElementById('inp-nim').value.trim()||'—';
+  state.questions=[...SOAL_BANK]; // urut 1–50
+  state.answers={};
+  state.current=0;
+  state.secondsLeft=120*60;
+  state.finished=false;
+  document.getElementById('av-name').textContent=name;
+  document.getElementById('av-init').textContent=name.charAt(0).toUpperCase();
+  buildNavGrid();
+  renderQuestion();
+  startTimer();
+  showScreen('exam');
+  saveToStorage();
+}
+
+function startTimer(){
+  clearInterval(state.timer);
+  updateTimerDisplay();
+  state.timer=setInterval(()=>{
+    state.secondsLeft--;
+    updateTimerDisplay();
+    if(state.secondsLeft<=0){clearInterval(state.timer);autoFinish();}
+  },1000);
+}
+function updateTimerDisplay(){
+  const el=document.getElementById('timer-display'),text=document.getElementById('timer-text');
+  text.textContent=formatTime(state.secondsLeft);
+  el.className='timer-box';
+  if(state.secondsLeft<=300)el.classList.add('danger');
+  else if(state.secondsLeft<=600)el.classList.add('warning');
+}
+function autoFinish(){state.finished=true;showResults();}
+
+function buildNavGrid(){
+  const grid=document.getElementById('nav-grid');
+  grid.innerHTML='';
+  state.questions.forEach((_,i)=>{
+    const btn=document.createElement('button');
+    btn.className='nav-btn';btn.id='nav-'+i;btn.textContent=i+1;
+    btn.onclick=()=>goToQuestion(i);
+    grid.appendChild(btn);
+  });
+  updateNavGrid();
+}
+function updateNavGrid(){
+  let cnt=0;
+  state.questions.forEach((_,i)=>{
+    const btn=document.getElementById('nav-'+i);if(!btn)return;
+    btn.className='nav-btn';
+    if(state.answers[i]!==undefined){btn.classList.add('answered');cnt++;}
+    if(i===state.current)btn.classList.add('current');
+  });
+  document.getElementById('answered-count').textContent=cnt;
+  document.getElementById('q-answered-count').textContent=cnt+' dijawab';
+  const pct=Math.round((cnt/state.questions.length)*100);
+  document.getElementById('q-progress-fill').style.width=Math.max(pct,2)+'%';
+}
+
+function renderQuestion(){
+  const q=state.questions[state.current],idx=state.current,total=state.questions.length;
+  document.getElementById('q-counter').textContent=`Soal ${idx+1} / ${total}`;
+  document.getElementById('q-text').innerHTML=`<span class="q-number">Soal ${idx+1}.</span> ${q.text}`;
+  const container=document.getElementById('options-container');
+  container.innerHTML='';
+  const saved=state.answers[idx];
+  Object.entries(q.options).forEach(([key,val])=>{
+    const label=document.createElement('label');
+    label.className='option-label'+(saved===key?' selected':'');
+    const radio=document.createElement('input');
+    radio.type='radio';radio.name='opt';radio.value=key;
+    if(saved===key)radio.checked=true;
+    radio.addEventListener('change',()=>selectAnswer(key));
+    const keyBadge=document.createElement('div');
+    keyBadge.className='option-key';keyBadge.textContent=key;
+    const text=document.createElement('div');
+    text.className='option-text';text.textContent=val;
+    label.appendChild(radio);label.appendChild(keyBadge);label.appendChild(text);
+    label.addEventListener('click',()=>selectAnswer(key));
+    container.appendChild(label);
+  });
+  document.getElementById('btn-prev').style.visibility=idx===0?'hidden':'visible';
+  const btnNext=document.getElementById('btn-next');
+  if(idx===total-1){
+    btnNext.innerHTML='Selesai Ujian <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+    btnNext.onclick=confirmFinish;btnNext.className='btn btn-danger';
+  }else{
+    btnNext.innerHTML='Berikutnya <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>';
+    btnNext.onclick=nextQuestion;btnNext.className='btn btn-primary';
+  }
+  updateNavGrid();
+}
+function selectAnswer(key){state.answers[state.current]=key;renderQuestion();saveToStorage();}
+function goToQuestion(i){state.current=i;renderQuestion();}
+function prevQuestion(){if(state.current>0){state.current--;renderQuestion();}}
+function nextQuestion(){if(state.current<state.questions.length-1){state.current++;renderQuestion();}}
+
+function confirmFinish(){
+  const answered=Object.keys(state.answers).length,unanswered=state.questions.length-answered;
+  document.getElementById('modal-body-text').innerHTML=unanswered>0
+    ?`Masih ada <strong>${unanswered} soal</strong> yang belum dijawab. Yakin ingin menyelesaikan ujian?`
+    :'Semua soal telah dijawab. Yakin ingin menyelesaikan ujian?';
+  document.getElementById('modal-confirm').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-confirm').classList.remove('open');}
+function finishExam(){closeModal();clearInterval(state.timer);state.finished=true;showResults();}
+
+function showResults(){
+  let correct=0,wrong=0,skipped=0;
+  const reviewHTML=[];
+  state.questions.forEach((q,i)=>{
+    const userAns=state.answers[i],rightAns=KUNCI_JAWABAN[q.id];
+    let cls,icon;
+    if(!userAns){skipped++;cls='skipped';icon='—';}
+    else if(userAns===rightAns){correct++;cls='correct';icon='✓';}
+    else{wrong++;cls='wrong';icon='✗';}
+    const userLabel=userAns?`${userAns}. ${q.options[userAns]}`:'Tidak dijawab';
+    const rightLabel=rightAns?`${rightAns}. ${q.options[rightAns]||'(lihat kunci)'}`: '(belum ada kunci)';
+    reviewHTML.push(`<div class="review-item ${cls}">
+      <div class="ri-num">${icon} ${i+1}</div>
+      <div>
+        <div class="ri-q">${q.text.substring(0,120)}${q.text.length>120?'…':''}</div>
+        <div class="ri-ans">Jawaban Anda: <strong>${userLabel}</strong>${cls!=='correct'?` · Kunci: <strong>${rightLabel}</strong>`:''}</div>
+      </div></div>`);
+  });
+  const total=state.questions.length,score=Math.round((correct/total)*100),lulus=score>=60;
+  document.getElementById('res-name').textContent=state.name;
+  document.getElementById('res-nim').textContent=state.nim!=='—'?`NIM: ${state.nim}`:'Bahasa Indonesia · UT';
+  document.getElementById('res-date').textContent=new Date().toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'});
+  document.getElementById('res-score-val').textContent=score;
+  document.getElementById('score-circle').style.setProperty('--pct',score);
+  document.getElementById('res-correct').textContent=correct;
+  document.getElementById('res-wrong').textContent=wrong;
+  document.getElementById('res-skipped').textContent=skipped;
+  const statusEl=document.getElementById('res-status');
+  statusEl.textContent=lulus?`🎉 Selamat! Anda LULUS dengan nilai ${score} (≥60)`:`😔 Belum Lulus. Nilai Anda ${score} (di bawah 60)`;
+  statusEl.className='result-status '+(lulus?'lulus':'gagal');
+  setTimeout(()=>{
+    document.getElementById('pct-bar').style.width=score+'%';
+    document.getElementById('pct-text').textContent=score+'%';
+  },300);
+  document.getElementById('review-list').innerHTML=reviewHTML.join('');
+  localStorage.setItem('bi_last_result',JSON.stringify({name:state.name,score,correct,wrong,skipped,date:new Date().toISOString()}));
+  showScreen('result');
+}
+
+function retakeExam(){
+  document.getElementById('inp-name').value=state.name;
+  document.getElementById('inp-nim').value=state.nim!=='—'?state.nim:'';
+  clearInterval(state.timer);
+  showScreen('login');
+}
+function saveToStorage(){
+  localStorage.setItem('bi_exam_state',JSON.stringify({name:state.name,nim:state.nim,answers:state.answers,current:state.current,secondsLeft:state.secondsLeft}));
+}
+
+document.getElementById('modal-confirm').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.getElementById('inp-nim').addEventListener('keydown',e=>{if(e.key==='Enter')startExam();});
+document.getElementById('inp-name').addEventListener('keydown',e=>{if(e.key==='Enter')startExam();});
+</script>
+</body>
+</html>
